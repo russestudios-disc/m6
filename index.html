@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Module 6.1 · Lifestyle Environments</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #000;
+    --panel: #0a0a0a;
+    --panel-2: #111;
+    --border: rgba(255,255,255,0.08);
+    --text: #fff;
+    --muted: rgba(255,255,255,0.55);
+    --dim: rgba(255,255,255,0.35);
+    --accent: #4ade80;
+    --warn: #d83838;
+  }
+
+  html, body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.6;
+  }
+
+  body {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 80px 32px 120px;
+  }
+
+  .hero {
+    text-align: center;
+    padding: 60px 0 80px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 80px;
+  }
+
+  .logo {
+    width: 96px;
+    height: 96px;
+    margin: 0 auto 32px;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 30%, rgba(255,255,255,0.12), rgba(255,255,255,0.02) 48%, transparent 70%);
+    box-shadow: 0 0 40px rgba(74,222,128,0.08);
+  }
+
+  .logo span {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -1px;
+    color: var(--text);
+  }
+
+  .eyebrow {
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .eyebrow::before {
+    content: '';
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 10px rgba(74,222,128,0.6);
+  }
+
+  h1 {
+    font-size: 44px;
+    font-weight: 600;
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 17px;
+    max-width: 580px;
+    margin: 0 auto;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  section { margin-bottom: 64px; }
+
+  .step-num {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 12px;
+  }
+
+  h2 {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin-bottom: 20px;
+  }
+
+  h3 {
+    font-size: 17px;
+    font-weight: 600;
+    margin: 28px 0 12px;
+  }
+
+  p, li {
+    color: var(--muted);
+    font-size: 16px;
+    margin-bottom: 14px;
+  }
+
+  ul, ol { padding-left: 22px; margin-bottom: 16px; }
+  li { margin-bottom: 8px; }
+  strong { color: var(--text); font-weight: 600; }
+  em { color: var(--text); font-style: italic; }
+
+  .cta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    color: #000 !important;
+    padding: 14px 26px;
+    border-radius: 999px;
+    text-decoration: none !important;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: transform 0.2s ease, background 0.2s ease;
+    margin: 8px 0 20px;
+  }
+
+  .cta-btn:hover { transform: translateY(-2px); background: var(--accent); }
+  .cta-btn::after { content: '→'; font-size: 16px; }
+
+  .code-wrap {
+    position: relative;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin: 20px 0;
+    overflow: hidden;
+  }
+
+  .code-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    background: var(--panel-2);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .code-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--dim);
+  }
+
+  .copy-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .copy-btn:hover { background: #fff; color: #000; border-color: #fff; }
+  .copy-btn.copied { background: var(--accent); border-color: var(--accent); color: #000; }
+
+  pre {
+    padding: 20px;
+    overflow-x: auto;
+    font-family: 'SF Mono', Menlo, Monaco, Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--text);
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .callout {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-left: 2px solid var(--accent);
+    border-radius: 8px;
+    padding: 18px 22px;
+    margin: 24px 0;
+  }
+
+  .callout.warn { border-left-color: var(--warn); }
+  .callout p:last-child { margin-bottom: 0; }
+
+  .niche-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 20px 0;
+  }
+
+  .niche-tag {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13px;
+    color: var(--text);
+    text-align: center;
+    letter-spacing: 0.02em;
+    transition: border-color 0.2s ease;
+  }
+
+  .niche-tag:hover { border-color: rgba(255,255,255,0.2); }
+
+  .source-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin: 24px 0;
+  }
+
+  .source-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+  }
+
+  .source-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 8px;
+    letter-spacing: -0.02em;
+  }
+
+  .source-body {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .problem-list {
+    counter-reset: problem-counter;
+    list-style: none;
+    padding: 0;
+    margin: 24px 0;
+  }
+
+  .problem-item {
+    counter-increment: problem-counter;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 22px 18px 64px;
+    margin-bottom: 10px;
+    position: relative;
+  }
+
+  .problem-item::before {
+    content: counter(problem-counter, decimal-leading-zero);
+    position: absolute;
+    left: 22px;
+    top: 18px;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+
+  .problem-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .problem-text {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin: 20px 0;
+  }
+
+  .price-card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 24px;
+    text-align: center;
+  }
+
+  .price-package {
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--dim);
+    margin-bottom: 8px;
+  }
+
+  .price-amount {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -1px;
+    line-height: 1.1;
+    margin-bottom: 6px;
+  }
+
+  .price-unit { font-size: 12px; color: var(--muted); letter-spacing: 0.04em; }
+
+  .footer {
+    text-align: center;
+    padding-top: 60px;
+    margin-top: 80px;
+    border-top: 1px solid var(--border);
+    color: var(--dim);
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 40px 20px 80px; }
+    .hero { padding: 30px 0 50px; margin-bottom: 50px; }
+    h1 { font-size: 32px; }
+    h2 { font-size: 22px; }
+    .subtitle { font-size: 15px; }
+    pre { font-size: 12px; padding: 16px; }
+    .niche-grid { grid-template-columns: repeat(2, 1fr); }
+    .pricing-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="logo"><span>06</span></div>
+  <div class="eyebrow">Module 6.1 Resource Pack</div>
+  <h1>Building Lifestyle Environments</h1>
+  <p class="subtitle">Prompts, search terms, and video prompts for building the world around your AI influencer.</p>
+</header>
+
+<section>
+  <span class="step-num">01 / Objective</span>
+  <h2>What this resource is for</h2>
+  <p>This resource gives you the exact structure to create <strong>lifestyle environments</strong> around your AI model.</p>
+  <p>Use it to build villas, hotels, restaurants, beach clubs, yachts, travel views, breakfast setups, and complementary content for carousels or Instagram stories.</p>
+  <div class="callout">
+    <p><strong>The goal is not to create random pretty places.</strong> The goal is to create believable context around your AI influencer.</p>
+  </div>
+</section>
+
+<section>
+  <span class="step-num">02 / Search</span>
+  <h2>Reference search terms</h2>
+  <p>Use Pinterest, Cosmos, Instagram, TikTok, or any visual platform to collect references. Keep the searches simple.</p>
+  <div class="niche-grid">
+    <div class="niche-tag">Ibiza villa</div>
+    <div class="niche-tag">luxury villa iPhone</div>
+    <div class="niche-tag">beach club lifestyle</div>
+    <div class="niche-tag">yacht iPhone photo</div>
+    <div class="niche-tag">hotel room view</div>
+    <div class="niche-tag">restaurant table aesthetic</div>
+    <div class="niche-tag">poolside morning</div>
+    <div class="niche-tag">Mediterranean house</div>
+    <div class="niche-tag">luxury travel story</div>
+  </div>
+  <div class="callout warn">
+    <p><strong>Do not collect random references.</strong> If the references do not feel like the same world, your results will not feel consistent.</p>
+  </div>
+</section>
+
+<section>
+  <span class="step-num">03 / GPT or Claude</span>
+  <h2>Reference analysis prompt</h2>
+  <p>Paste this master prompt into GPT or Claude with your reference images. This extracts the visual DNA and generates 10 Soul 2.0 lifestyle prompts.</p>
+  <div class="code-wrap">
+    <div class="code-header">
+      <span class="code-label">Prompt · Master Visual DNA Extractor</span>
+      <button class="copy-btn" data-copy="prompt-visual-dna">Copy</button>
+    </div>
+    <pre id="prompt-visual-dna">Analyze these uploaded reference images and study them as lifestyle / environment references, not as portrait references.
+Your task is to extract the full visual language of the images and then generate 10 Soul 2.0 prompts in the same prompt-writing style and structure as this kind of example:
+* long-form descriptive paragraph
+* environment-first
+* camera/composition first
+* then objects, materials, lighting, colors, atmosphere, mood, and lifestyle context
+* ending with a separate line for HEX VALUES
+Focus your analysis on:
+* shot type
+* camera angle
+* framing
+* lens feel
+* depth of field
+* time of day
+* lighting type
+* shadow quality
+* reflections
+* color palette
+* materials
+* architecture
+* furniture
+* table styling
+* food/drinks
+* natural elements
+* luxury cues
+* textures
+* environmental mood
+* and the type of place shown (villa, yacht, restaurant terrace, pool, breakfast setup, coastal lounge, beachside dining, resort interior, etc.)
+Then generate 10 new Soul 2.0 prompts inspired by the uploaded references.
+VERY IMPORTANT:
+Each prompt must follow this same writing logic:
+1. Start with the camera/composition description
+Example structure:
+“A wide-angle, interior shot…”
+“A straight-on, exterior view…”
+“A slightly elevated dining scene…”
+“A serene, wide-angle coastal terrace shot…”
+2. Then describe the main environment and layout in a natural, elegant paragraph.
+3. Include detailed references to:
+    * furniture
+    * materials
+    * decor
+    * food or objects
+    * surrounding landscape
+    * architecture
+    * lighting behavior
+    * atmosphere
+    * luxury level
+    * realism
+4. Mention technical visual qualities when relevant:
+    * natural smartphone-like realism
+    * deep or shallow depth of field
+    * crisp shadows or soft diffusion
+    * reflective surfaces
+    * ambient glow
+    * high-resolution digital capture feel
+5. End with a short final sentence describing the overall ambiance.
+6. Then add a separate line exactly like this:
+HEX VALUES: [&quot;#xxxxxx&quot;, &quot;#xxxxxx&quot;, &quot;#xxxxxx&quot;, ...]
+IMPORTANT RULES:
+* The prompts must be about places, environments, and lifestyle context.
+* If people are present, they should be secondary and only included if they help the scene feel alive.
+* Do not focus on facial features or beauty details.
+* Do not write generic prompts.
+* Do not write command-style prompts.
+* Write them as finished descriptive image prompts, matching the tone and density of the reference style.
+* Each of the 10 prompts must feel like it belongs to the same visual world, but each one should depict a different scene or variation.
+* The prompts should be optimized for Soul 2.0 and suitable for building the visual world around an AI influencer.
+OUTPUT FORMAT:
+1. Visual Analysis
+Give a concise but detailed breakdown of the recurring visual patterns across the references.
+2. Shared Visual DNA
+Summarize the common visual identity of the images in 1 paragraph.
+3. 10 Soul 2.0 Prompts
+For each prompt, use this exact format:
+Prompt 1:
+[A full descriptive paragraph in the same style as the example.]
+HEX VALUES: [&quot;#xxxxxx&quot;, &quot;#xxxxxx&quot;, &quot;#xxxxxx&quot;, &quot;#xxxxxx&quot;, &quot;#xxxxxx&quot;, &quot;#xxxxxx&quot;]
+Prompt 2:
+...
+Continue until Prompt 10.</pre>
+  </div>
+</section>
+
+<section>
+  <span class="step-num">04 / Soul or Image Generator</span>
+  <h2>Lifestyle environment prompt formula</h2>
+  <p>Use this structure when generating environments from scratch.</p>
+  <div class="code-wrap">
+    <div class="code-header">
+      <span class="code-label">Prompt · Environment Formula</span>
+      <button class="copy-btn" data-copy="prompt-formula">Copy</button>
+    </div>
+    <pre id="prompt-formula">A realistic iPhone-style lifestyle photo of [PLACE / ENVIRONMENT], captured from a [CAMERA ANGLE] with a natural handheld feel. The scene shows [MAIN VISUAL ELEMENTS], with [MATERIALS / OBJECTS / DETAILS] visible in the frame. Lighting is [TIME OF DAY + LIGHT QUALITY], creating [SHADOWS / REFLECTIONS / ATMOSPHERE]. The composition feels candid, slightly imperfect, and believable, like a quick Instagram story or carousel image taken by a real person. Natural colors, subtle grain, realistic textures, no cinematic grading, no 3D render look, no real estate listing style, no perfect AI composition.</pre>
+  </div>
+</section>
+
+<section>
+  <span class="step-num">05 / Discord Prompt Library</span>
+  <h2>Ready lifestyle prompts</h2>
+  <div class="callout">
+    <p><strong>The ready-to-use lifestyle prompts are inside the <code>#lifestyle-prompts</code> channel in Discord.</strong></p>
+    <p>Use this page for the master visual DNA extractor, search terms, prompt structure, quality checklist, and assignment. For the prompt drops, go directly to the Lifestyle Prompts channel.</p>
+  </div>
+</section>
+<section>
+  <span class="step-num">06 / Video</span>
+  <h2>Seedance / Kling video prompts</h2>
+  <p>Use these prompts when turning your environment image into a short story video.</p>
+
+  <div class="code-wrap">
+    <div class="code-header">
+      <span class="code-label">Prompt · Villa Ocean Movement</span>
+      <button class="copy-btn" data-copy="prompt-video-ocean">Copy</button>
+    </div>
+    <pre id="prompt-video-ocean">The camera slowly turns to her left with a handheld iPhone camera movement, revealing the cliffside with the ocean in the background. Natural daylight, realistic water movement, subtle shadows, casual luxury travel moment. No music, only real ocean sound.</pre>
+  </div>
+
+  <div class="code-wrap">
+    <div class="code-header">
+      <span class="code-label">Prompt · General Story Video</span>
+      <button class="copy-btn" data-copy="prompt-video-general">Copy</button>
+    </div>
+    <pre id="prompt-video-general">Realistic handheld iPhone Instagram story video. Subtle slow camera movement, natural daylight, slight movement in the environment, realistic shadows and reflections, casual lifestyle moment, no cinematic camera movement, no drone shot, no commercial look, no text, no music, natural ambience only.</pre>
+  </div>
+
+  <div class="callout">
+    <p><strong>Kling 3.0</strong> can be very useful for cheaper story clips. <strong>Seedance 2</strong> usually performs better when you need to expand the environment from one image.</p>
+  </div>
+</section>
+
+<section>
+  <span class="step-num">07 / Checklist</span>
+  <h2>Keep / Delete checklist</h2>
+  <ol class="problem-list">
+    <li class="problem-item">
+      <div class="problem-title">Does it feel like an iPhone photo?</div>
+      <p class="problem-text">If it feels too cinematic, commercial, or polished, regenerate.</p>
+    </li>
+    <li class="problem-item">
+      <div class="problem-title">Does it match the model's lifestyle?</div>
+      <p class="problem-text">A random luxury place is not enough. It needs to belong to her world.</p>
+    </li>
+    <li class="problem-item">
+      <div class="problem-title">Does it avoid the render look?</div>
+      <p class="problem-text">Delete anything that looks like architecture software, real estate marketing, or 3D AI perfection.</p>
+    </li>
+    <li class="problem-item">
+      <div class="problem-title">Could it work as a story or carousel filler?</div>
+      <p class="problem-text">If the answer is yes, save it inside your lifestyle library.</p>
+    </li>
+    <li class="problem-item">
+      <div class="problem-title">Does it strengthen the illusion?</div>
+      <p class="problem-text">The environment should make the AI influencer feel more real, not more artificial.</p>
+    </li>
+  </ol>
+</section>
+
+<section>
+  <span class="step-num">08 / Assignment</span>
+  <h2>Your assignment</h2>
+  <p>Create a small lifestyle environment pack for your AI model.</p>
+  <ul>
+    <li>Find 5 references from the same lifestyle world.</li>
+    <li>Generate 5 lifestyle environment images.</li>
+    <li>Choose the best 3.</li>
+    <li>Turn 1 image into a short video.</li>
+    <li>Post your best result inside the module feedback channel.</li>
+  </ul>
+</section>
+
+<div class="footer">RUSSÉ · AI UGC INNER CIRCLE · MODULE 6.1</div>
+
+<script>
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.copy;
+      const text = document.getElementById(targetId).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const original = btn.textContent;
+        btn.textContent = 'Copied';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = original;
+          btn.classList.remove('copied');
+        }, 1600);
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
